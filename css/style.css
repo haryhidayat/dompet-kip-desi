@@ -611,3 +611,103 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ==========================================================
+   v2 — DUA DOMPET
+   ========================================================== */
+.wallet-switch {
+  position: relative; flex: none; z-index: 4;
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin: 0 18px 8px; padding: 5px; border-radius: 22px;
+  background: rgba(255, 249, 251, .75);
+  box-shadow: var(--clay-sm), inset 0 2px 4px rgba(214, 62, 119, .06);
+}
+.wallet-switch button {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding: 8px 10px; border-radius: 17px; text-align: left;
+  color: var(--ink-2); transition: color .25s;
+}
+.wallet-switch button .ms { font-size: 22px; color: var(--ink-3); transition: color .25s; }
+.ws-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.ws-text b { font-size: 13.5px; font-weight: 900; white-space: nowrap; }
+.ws-text small { font-size: 12px; font-weight: 700; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .25s; }
+.wallet-switch button.is-on, .wallet-switch button.is-on .ms, .wallet-switch button.is-on small { color: #fff; }
+.wallet-switch button.is-on small { opacity: .9; }
+.ws-thumb {
+  position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px);
+  border-radius: 17px;
+  background: linear-gradient(160deg, #F27CA6, var(--primary-dk));
+  box-shadow: 0 8px 16px rgba(214, 62, 119, .3), inset 0 2px 0 rgba(255, 255, 255, .35);
+  transition: transform .4s var(--spring), background .35s ease;
+}
+.wallet-switch.is-umum .ws-thumb { transform: translateX(100%); background: linear-gradient(160deg, #C9A6F2, #9B72D9); box-shadow: 0 8px 16px rgba(155, 114, 217, .32), inset 0 2px 0 rgba(255, 255, 255, .35); }
+
+/* hero berubah warna sesuai dompet */
+.hero { transition: background .4s ease; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 0;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, .55), transparent 55%), linear-gradient(135deg, #E3D2F8, #F6E3FA);
+  opacity: 0; transition: opacity .45s ease;
+}
+.hero.is-umum::before { opacity: 1; }
+.hero-label .ms { font-size: 15px; vertical-align: -3px; }
+
+/* transisi saat ganti dompet */
+.page-inner { transition: opacity .18s ease, transform .18s ease; }
+.pages.swapping .page-inner { opacity: 0; transform: translate3d(0, 8px, 0); }
+
+/* pilih dompet di form */
+.wallet-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wallet-pick button {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 8px; border-radius: 16px; background: #FCEEF4;
+  border: 2px solid transparent; font-size: 13.5px; font-weight: 800; color: var(--ink-2);
+  transition: transform .2s var(--spring), border-color .15s, background .15s, color .15s;
+}
+.wallet-pick button .ms { font-size: 19px; }
+.wallet-pick button:active { transform: scale(.96); }
+.wallet-pick button.is-on[data-dompet="KIP"] { border-color: var(--primary); background: #fff; color: var(--primary-dk); }
+.wallet-pick button.is-on[data-dompet="Umum"] { border-color: #9B72D9; background: #fff; color: #7A52BF; }
+.dompet-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--pink); color: var(--primary-dk); }
+.dompet-tag.umum { background: var(--lilac); color: #7A52BF; }
+
+/* ==========================================================
+   v3 — PINDAH SALDO
+   ========================================================== */
+.hero-actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+.hero .hero-actions .btn { margin-top: 0; }
+.btn-glass {
+  color: var(--ink); background: rgba(255, 255, 255, .6);
+  box-shadow: 0 6px 14px rgba(214, 62, 119, .12), inset 0 2px 0 rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* segmented 3 pilihan */
+.segmented { grid-template-columns: repeat(3, 1fr); }
+.segmented button { padding: 10px 4px; font-size: 14px; }
+.seg-thumb { width: calc((100% - 10px) / 3); }
+.segmented.is-in .seg-thumb { transform: translateX(100%); }
+.segmented.is-tf .seg-thumb { transform: translateX(200%); background: linear-gradient(160deg, #C9A6F2, #9B72D9); }
+.segmented button:disabled { opacity: .35; pointer-events: none; }
+
+.transfer-box { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.tf-side {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  padding: 12px 6px; border-radius: 18px; background: #FCEEF4;
+  font-size: 13px; font-weight: 800; color: var(--ink-2);
+  transition: transform .3s var(--spring);
+}
+.tf-side small { font-size: 11px; color: var(--ink-3); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.tf-side.umum { background: #F3EAFC; }
+.tf-swap {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; background: linear-gradient(160deg, #C9A6F2, #9B72D9);
+  box-shadow: 0 8px 16px rgba(155, 114, 217, .35), inset 0 2px 0 rgba(255, 255, 255, .35);
+  transition: transform .35s var(--spring);
+}
+.tf-swap:active { transform: rotate(180deg) scale(.92); }
+.transfer-box.flip .tf-side { transform: scale(.94); }
+.tf-saldo { font-size: 12.5px; color: var(--ink-3); text-align: center; margin-top: 2px; }
+.tf-saldo b { color: var(--ink); }
+.tf-flow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
