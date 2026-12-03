@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <div id="app" class="app">
@@ -41,23 +41,41 @@
       <span class="ms">science</span> Mode demo — isi <b>GAS_URL</b> di <code>js/config.js</code>
     </div>
 
+    <!-- ===== PEMILIH DOMPET ===== -->
+    <div class="wallet-switch" id="walletSwitch" role="tablist" aria-label="Pilih dompet">
+      <span class="ws-thumb"></span>
+      <button role="tab" data-dompet="KIP" class="is-on">
+        <span class="ms">school</span>
+        <span class="ws-text"><b>Dompet KIP</b><small id="wsKIP">Rp0</small></span>
+      </button>
+      <button role="tab" data-dompet="Umum">
+        <span class="ms">account_balance_wallet</span>
+        <span class="ws-text"><b>Dompet Umum</b><small id="wsUmum">Rp0</small></span>
+      </button>
+    </div>
+
     <!-- ===== PAGES ===== -->
     <main class="pages" id="pages">
 
       <!-- BERANDA -->
       <section class="page is-active" id="page-beranda" data-page="beranda">
         <div class="page-inner">
-          <div class="hero card-anim" style="--i:0">
+          <div class="hero card-anim" style="--i:0" id="hero">
             <div class="hero-text">
               <p class="hero-greet" id="heroGreet">Selamat pagi, Desi! ☀️</p>
-              <p class="hero-label">Saldo KIP kamu</p>
+              <p class="hero-label" id="heroLabel">Saldo Dompet KIP</p>
               <div class="hero-saldo">
                 <span id="saldo" class="money-lg skel-text">Rp0</span>
                 <button class="eye-btn" id="btnEye" aria-label="Sembunyikan saldo"><span class="ms">visibility</span></button>
               </div>
-              <button class="btn btn-primary btn-sm" data-action="add">
-                <span class="ms">add</span> Catat Transaksi
-              </button>
+              <div class="hero-actions">
+                <button class="btn btn-primary btn-sm" data-action="add">
+                  <span class="ms">add</span> Catat
+                </button>
+                <button class="btn btn-glass btn-sm" data-action="transfer">
+                  <span class="ms">swap_horiz</span> Pindah
+                </button>
+              </div>
             </div>
             <div class="hero-art" aria-hidden="true">
               <svg class="coin coin-a" viewBox="0 0 64 64"><defs><radialGradient id="cg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".55" stop-color="#F7C948"/><stop offset="1" stop-color="#E0A21B"/></radialGradient></defs><circle cx="32" cy="32" r="28" fill="url(#cg)"/><circle cx="32" cy="32" r="21" fill="none" stroke="#FFF1B8" stroke-width="3" opacity=".8"/><text x="32" y="39" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="18" fill="#B57A0C">Rp</text></svg>
@@ -197,8 +215,12 @@
               <input id="sNama" maxlength="30" autocomplete="off">
             </label>
             <label class="field">
-              <span>Batas pengeluaran per bulan</span>
+              <span>Batas pengeluaran bulanan · Dompet KIP</span>
               <div class="rp-input"><b>Rp</b><input id="sBatas" inputmode="numeric" autocomplete="off"></div>
+            </label>
+            <label class="field">
+              <span>Batas pengeluaran bulanan · Dompet Umum</span>
+              <div class="rp-input"><b>Rp</b><input id="sBatasUmum" inputmode="numeric" autocomplete="off"></div>
             </label>
             <label class="field">
               <span>Semester aktif</span>
@@ -209,7 +231,7 @@
 
           <div class="card card-anim" style="--i:2">
             <button class="row-btn" id="btnRefresh"><span class="badge b-lilac"><span class="ms">sync</span></span>Muat ulang data<span class="ms chev">chevron_right</span></button>
-            <div class="app-meta">Dompet KIP Desi · v1.0<br>Data tersimpan aman di Google Sheets 🌸</div>
+            <div class="app-meta">Dompet KIP Desi · v3.0<br>Data tersimpan aman di Google Sheets 🌸</div>
           </div>
         </div>
       </section>
@@ -237,10 +259,28 @@
       <button class="icon-btn" data-close aria-label="Tutup"><span class="ms">close</span></button>
     </div>
     <form class="sheet-body" id="formTrx" novalidate>
+      <div class="field" id="dompetField">
+        <span>Dompet</span>
+        <div class="wallet-pick" id="formDompet">
+          <button type="button" data-dompet="KIP"><span class="ms">school</span>Dompet KIP</button>
+          <button type="button" data-dompet="Umum"><span class="ms">account_balance_wallet</span>Dompet Umum</button>
+        </div>
+      </div>
       <div class="segmented" id="segJenis">
         <span class="seg-thumb"></span>
         <button type="button" data-jenis="Pengeluaran" class="is-on">Pengeluaran</button>
         <button type="button" data-jenis="Pemasukan">Pemasukan</button>
+        <button type="button" data-jenis="Pindah">Pindah</button>
+      </div>
+
+      <div class="field" id="transferField" hidden>
+        <span>Pindahkan saldo</span>
+        <div class="transfer-box">
+          <div class="tf-side" id="tfDari"></div>
+          <button type="button" class="tf-swap" id="btnSwap" aria-label="Tukar arah"><span class="ms">swap_horiz</span></button>
+          <div class="tf-side" id="tfKe"></div>
+        </div>
+        <p class="tf-saldo" id="tfSaldo"></p>
       </div>
 
       <label class="amount">
@@ -260,7 +300,7 @@
         </label>
       </div>
 
-      <div class="field">
+      <div class="field" id="kategoriField">
         <span>Kategori</span>
         <div class="cat-grid" id="catGrid"></div>
         <p class="err" id="errKategori"></p>
@@ -303,8 +343,8 @@
   <div class="dialog" id="dialogConfirm" role="alertdialog" aria-modal="true">
     <div class="dialog-card">
       <span class="badge b-pink big"><span class="ms">delete</span></span>
-      <h3>Hapus transaksi ini?</h3>
-      <p class="muted">Tindakan ini tidak bisa dibatalkan.</p>
+      <h3 id="delTitle">Hapus transaksi ini?</h3>
+      <p class="muted" id="delText">Tindakan ini tidak bisa dibatalkan.</p>
       <div class="dialog-actions">
         <button class="btn btn-soft" data-close>Batal</button>
         <button class="btn btn-danger" id="btnConfirmDel">Hapus</button>
@@ -318,9 +358,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <script src="js/config.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/utils.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
