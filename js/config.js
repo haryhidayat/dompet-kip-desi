@@ -9,4 +9,6 @@
  *  (data contoh, tidak tersimpan ke Google Sheets).
  * ============================================================
  */
+ 
+ [hidden] { display: none !important; }
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxiI0JPjPndho6f0TRaWLna6Cn0i-NFNItwv_fwsRf44gaCvaN4uxuhfg21wyTjFIQrSg/exec';
