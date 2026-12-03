@@ -79,7 +79,7 @@ git init
 git add .
 git commit -m "Upload pertama"
 git branch -M main
-git remote add origin https://github.com/USERNAME/dompet-kip-desi.git
+git remote add origin https://github.com/haryhidayat/dompet-kip-desi.git
 git push -u origin main
 ```
 Saat `git push` minta:
